@@ -2,18 +2,20 @@ version: '3'
 services:
   app:
     build: .
+    image: era-mqtt-app:latest
+    restart: unless-stopped
     env_file:
       - .env
     ports:
       - "80:80"
       - "443:443"
-      - "18083:18083"
-      - "18084:18084"
+      - "127.0.0.1:18083:18083"
+      - "127.0.0.1:18084:18084"
       - "1883:1883"
       - "8883:8883"
       - "8083:8083"
       - "8084:8084"
-      - "8001:5000"
+      - "127.0.0.1:8001:5000"
     volumes:
       - .:/app
       - ./mqtt/default_api_key.conf:/etc/emqx/default_api_key.conf
@@ -32,6 +34,7 @@ services:
 
   postgres:
     image: postgres:14
+    restart: unless-stopped
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: password
